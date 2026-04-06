@@ -1,6 +1,6 @@
 import { Dumbbell, Plus, Trash2 } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 import { useDate } from '../context/DateContext';
 import { DateNavigator } from '../components/ui/DateNavigator';
@@ -10,7 +10,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { useTheme } from '../context/ThemeContext';
 
 export function ExercisePage() {
-  const { dateString } = useDate();
+  const { dateString, isCurrentDay, selectedDate } = useDate();
   const { isDark } = useTheme();
   const [entries, setEntries] = useState<any[]>([]);
   const [weekData, setWeekData] = useState<any[]>([]);
@@ -32,20 +32,21 @@ export function ExercisePage() {
 
     // Load week data for chart
     const end = dateString;
-    const start = format(new Date(new Date(dateString).getTime() - 6 * 86400000), 'yyyy-MM-dd');
+    const baseDate = parseISO(dateString);
+    const start = format(new Date(baseDate.getTime() - 6 * 86400000), 'yyyy-MM-dd');
     const weekEntries = await window.electronAPI.getExerciseRange(start, end);
 
     // Group by date for chart
     const byDate: Record<string, number> = {};
     for (let i = 0; i < 7; i++) {
-      const d = format(new Date(new Date(dateString).getTime() - (6 - i) * 86400000), 'yyyy-MM-dd');
+      const d = format(new Date(baseDate.getTime() - (6 - i) * 86400000), 'yyyy-MM-dd');
       byDate[d] = 0;
     }
-    weekEntries.forEach((e: any) => {
+    (weekEntries || []).forEach((e: any) => {
       if (byDate[e.date] !== undefined) byDate[e.date] += e.duration_minutes || 0;
     });
     setWeekData(Object.entries(byDate).map(([d, min]) => ({
-      date: format(new Date(d), 'EEE'),
+      date: format(parseISO(d), 'EEE'),
       minutes: min,
     })));
 
@@ -145,14 +146,14 @@ export function ExercisePage() {
       {/* Today's summary + entries */}
       <Card>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold">Today's Exercise</h2>
+          <h2 className="text-sm font-semibold">{isCurrentDay ? "Today's Exercise" : format(selectedDate, 'MMM d') + ' Exercise'}</h2>
           <div className="flex gap-3 text-xs text-[var(--muted)]">
             <span>{Math.round(totalMinutes)} min</span>
             <span className="text-purple-400 font-medium">{Math.round(totalCalories)} cal burned</span>
           </div>
         </div>
         {entries.length === 0 ? (
-          <p className="text-sm text-[var(--muted)]">No exercises logged today</p>
+          <p className="text-sm text-[var(--muted)]">No exercises logged {isCurrentDay ? 'today' : 'this day'}</p>
         ) : (
           <div className="space-y-1">
             {entries.map(e => {

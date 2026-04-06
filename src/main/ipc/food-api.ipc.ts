@@ -5,7 +5,7 @@ const USDA_BASE = 'https://api.nal.usda.gov/fdc/v1/foods/search';
 const API_KEY = 'DEMO_KEY';
 
 interface USDANutrient {
-  nutrientId: number;
+  nutrientNumber: string;
   value: number;
 }
 
@@ -18,17 +18,17 @@ interface USDAFood {
   servingSizeUnit?: string;
 }
 
-// USDA nutrient IDs
-const CALORIES = 1008;
-const PROTEIN = 1003;
-const CARBS = 1005;
-const FAT = 1004;
-const FIBER = 1079;
-const SUGAR = 2001;
-const SODIUM = 1093;
+// USDA nutrient numbers (strings in the search API response)
+const CALORIES = '1008';
+const PROTEIN = '1003';
+const CARBS = '1005';
+const FAT = '1004';
+const FIBER = '1079';
+const SUGAR = '2000';
+const SODIUM = '1093';
 
-function extractNutrient(nutrients: USDANutrient[], id: number): number {
-  return nutrients.find(n => n.nutrientId === id)?.value || 0;
+function extractNutrient(nutrients: USDANutrient[], num: string): number {
+  return nutrients.find(n => n.nutrientNumber === num)?.value ?? 0;
 }
 
 export function registerFoodApiIpc(): void {

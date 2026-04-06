@@ -1,9 +1,8 @@
 import Database from 'better-sqlite3';
 import { app } from 'electron';
 import path from 'path';
-import fs from 'fs';
 
-let db: Database.Database;
+let db: Database.Database | null = null;
 
 export function getDb(): Database.Database {
   if (!db) throw new Error('Database not initialized. Call initDb() first.');
@@ -51,8 +50,11 @@ function runMigrations(): void {
 
   for (const { name, sql } of migrations) {
     if (applied.has(name)) continue;
-    db.exec(sql);
-    db.prepare('INSERT INTO _migrations (name) VALUES (?)').run(name);
+    const applyMigration = db.transaction(() => {
+      db!.exec(sql);
+      db!.prepare('INSERT INTO _migrations (name) VALUES (?)').run(name);
+    });
+    applyMigration();
     console.log(`Migration applied: ${name}`);
   }
 }
@@ -173,5 +175,8 @@ function getInlineMigrations() {
 }
 
 export function closeDb(): void {
-  if (db) db.close();
+  if (db) {
+    db.close();
+    db = null;
+  }
 }

@@ -1,6 +1,6 @@
 import { BarChart3 } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
-import { format, subDays, startOfWeek, endOfWeek, subWeeks, startOfMonth, endOfMonth, subMonths } from 'date-fns';
+import { format, startOfWeek, endOfWeek, subWeeks, startOfMonth, endOfMonth, subMonths, parseISO } from 'date-fns';
 import { Card } from '../components/ui';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, PieChart, Pie, Cell } from 'recharts';
 import { useTheme } from '../context/ThemeContext';
@@ -32,24 +32,31 @@ export function ReportsPage() {
   const [summaries, setSummaries] = useState<any[]>([]);
   const [calorieGoal, setCalorieGoal] = useState(2000);
   const [weights, setWeights] = useState<any[]>([]);
+  const [unitSystem, setUnitSystem] = useState('imperial');
 
   const loadData = useCallback(async () => {
-    const [start, end] = getDateRange(period);
-    const [data, goalData, weightData] = await Promise.all([
-      window.electronAPI.getSummaryRange(start, end),
-      window.electronAPI.getGoal('daily_calories'),
-      window.electronAPI.getWeightRange(start, end),
-    ]);
-    setSummaries(data);
-    if (goalData) setCalorieGoal(goalData.target_value);
-    setWeights(weightData);
+    try {
+      const [start, end] = getDateRange(period);
+      const [data, goalData, weightData, profile] = await Promise.all([
+        window.electronAPI.getSummaryRange(start, end),
+        window.electronAPI.getGoal('daily_calories'),
+        window.electronAPI.getWeightRange(start, end),
+        window.electronAPI.getProfile(),
+      ]);
+      setSummaries(data || []);
+      if (goalData) setCalorieGoal(goalData.target_value);
+      setWeights(weightData || []);
+      if (profile) setUnitSystem(profile.unit_system || 'imperial');
+    } catch (err) {
+      console.error('Reports load failed:', err);
+    }
   }, [period]);
 
   useEffect(() => { loadData(); }, [loadData]);
 
   // Chart data
   const chartData = summaries.map(s => ({
-    date: format(new Date(s.date), 'MMM d'),
+    date: format(parseISO(s.date), 'MMM d'),
     calories: Math.round(s.total_calories),
   }));
 
@@ -78,6 +85,9 @@ export function ReportsPage() {
   const weightChange = weights.length >= 2
     ? weights[weights.length - 1].weight_kg - weights[0].weight_kg
     : null;
+  const weightUnit = unitSystem === 'imperial' ? 'lbs' : 'kg';
+  const displayWeightChange = (kg: number) =>
+    unitSystem === 'imperial' ? (kg * 2.20462).toFixed(1) : kg.toFixed(1);
 
   return (
     <div className="p-6">
@@ -174,7 +184,7 @@ export function ReportsPage() {
               {weightChange !== null ? (
                 <div className="text-center py-4">
                   <p className={`text-2xl font-bold ${weightChange < 0 ? 'text-green-400' : weightChange > 0 ? 'text-red-400' : 'text-[var(--muted)]'}`}>
-                    {weightChange > 0 ? '+' : ''}{(weightChange * 2.20462).toFixed(1)} lbs
+                    {weightChange > 0 ? '+' : ''}{displayWeightChange(Math.abs(weightChange))} {weightUnit}
                   </p>
                   <p className="text-xs text-[var(--muted)] mt-1">
                     {weights.length} entries this period

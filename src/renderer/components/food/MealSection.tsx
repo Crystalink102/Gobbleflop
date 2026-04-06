@@ -38,7 +38,7 @@ export function MealSection({ label, icon, entries, onAdd, onDelete }: MealSecti
           {entries.length === 0 ? (
             <p className="px-4 py-3 text-xs text-[var(--muted)]">No entries yet</p>
           ) : (
-            <div className="divide-y divide-[var(--border)]/50">
+            <div className="divide-y divide-[var(--border)]">
               {entries.map(entry => (
                 <FoodLogItem key={entry.id} entry={entry} onDelete={onDelete} />
               ))}
@@ -48,7 +48,7 @@ export function MealSection({ label, icon, entries, onAdd, onDelete }: MealSecti
           {/* Add button */}
           <button
             onClick={onAdd}
-            className="flex w-full items-center gap-2 px-4 py-2.5 text-xs font-medium text-purple-400 hover:bg-purple-500/10 transition-colors border-t border-[var(--border)]/50"
+            className="flex w-full items-center gap-2 px-4 py-2.5 text-xs font-medium text-purple-400 hover:bg-purple-500/10 transition-colors border-t border-[var(--border)]"
           >
             <Plus size={14} />
             Add Food

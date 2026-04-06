@@ -38,11 +38,14 @@ export function addFoodLogEntry(entry: FoodLogInsert): FoodLogEntry {
 }
 
 export function updateFoodLogEntry(id: number, data: Partial<FoodLogEntry>): FoodLogEntry {
-  const entry = getDb().prepare('SELECT * FROM food_log WHERE id = ?').get(id) as FoodLogEntry;
+  const entry = getDb().prepare('SELECT * FROM food_log WHERE id = ?').get(id) as FoodLogEntry | undefined;
+  if (!entry) throw new Error(`Food log entry ${id} not found`);
   const fields = Object.keys(data).filter(k => k !== 'id' && k !== 'created_at' && k !== 'logged_at');
   if (fields.length === 0) return entry;
   const sets = fields.map(f => `${f} = @${f}`).join(', ');
   getDb().prepare(`UPDATE food_log SET ${sets} WHERE id = @id`).run({ ...data, id });
+  // Recompute both old and new date summaries when date changes
+  if (data.date && data.date !== entry.date) recomputeDailySummary(entry.date);
   recomputeDailySummary(data.date || entry.date);
   return getDb().prepare('SELECT * FROM food_log WHERE id = ?').get(id) as FoodLogEntry;
 }

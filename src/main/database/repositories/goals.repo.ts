@@ -23,12 +23,13 @@ export function getGoalByType(goalType: string): Goal | undefined {
 
 export function setGoal(goalType: string, targetValue: number): Goal {
   const db = getDb();
-  // Deactivate any existing active goal of this type
-  db.prepare("UPDATE goals SET is_active = 0, updated_at = datetime('now') WHERE goal_type = ? AND is_active = 1")
-    .run(goalType);
-  // Insert new active goal
-  const result = db.prepare('INSERT INTO goals (goal_type, target_value) VALUES (?, ?)').run(goalType, targetValue);
-  return db.prepare('SELECT * FROM goals WHERE id = ?').get(result.lastInsertRowid) as Goal;
+  const run = db.transaction(() => {
+    db.prepare("UPDATE goals SET is_active = 0, updated_at = datetime('now') WHERE goal_type = ? AND is_active = 1")
+      .run(goalType);
+    const result = db.prepare('INSERT INTO goals (goal_type, target_value) VALUES (?, ?)').run(goalType, targetValue);
+    return db.prepare('SELECT * FROM goals WHERE id = ?').get(result.lastInsertRowid) as Goal;
+  });
+  return run();
 }
 
 export function deleteGoal(goalType: string): void {

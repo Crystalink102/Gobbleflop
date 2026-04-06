@@ -22,32 +22,42 @@ export function GoalsPage() {
   const [unitSystem, setUnitSystem] = useState('imperial');
 
   useEffect(() => {
-    // Load current goals
-    window.electronAPI.getActiveGoals().then((active: any[]) => {
-      const vals: Partial<GoalValues> = {};
-      active.forEach(g => {
-        const key = g.goal_type as keyof GoalValues;
-        if (key in goals) vals[key] = g.target_value.toString();
-      });
-      setGoals(prev => ({ ...prev, ...vals }));
-    });
+    const loadAll = async () => {
+      try {
+        // Load profile first to get unit system
+        const profile = await window.electronAPI.getProfile();
+        const unit = profile?.unit_system || 'imperial';
+        setUnitSystem(unit);
 
-    // Calculate BMR from profile + latest weight
-    loadBMR();
+        // Load goals and convert weight_target for display
+        const active = await window.electronAPI.getActiveGoals();
+        const vals: Partial<GoalValues> = {};
+        (active || []).forEach((g: any) => {
+          const key = g.goal_type as keyof GoalValues;
+          let value = g.target_value;
+          // Convert weight target from stored kg to display units
+          if (key === 'weight_target' && unit === 'imperial') {
+            value = +(value * 2.20462).toFixed(1);
+          }
+          vals[key] = value.toString();
+        });
+        setGoals(prev => ({ ...prev, ...vals }));
+
+        // Calculate BMR
+        const weight = await window.electronAPI.getLatestWeight();
+        if (profile?.date_of_birth && profile?.height_cm && profile?.gender && weight) {
+          const age = calculateAge(profile.date_of_birth);
+          const bmr = calculateBMR(weight.weight_kg, profile.height_cm, age, profile.gender);
+          const tdee = calculateTDEE(bmr, profile.activity_level || 'moderate');
+          setBmrData({ bmr, tdee });
+        }
+      } catch (err) {
+        console.error('Goals load failed:', err);
+      }
+    };
+    loadAll();
   }, []);
 
-  const loadBMR = async () => {
-    const profile = await window.electronAPI.getProfile();
-    const weight = await window.electronAPI.getLatestWeight();
-    if (profile) setUnitSystem(profile.unit_system || 'imperial');
-
-    if (profile?.date_of_birth && profile?.height_cm && profile?.gender && weight) {
-      const age = calculateAge(profile.date_of_birth);
-      const bmr = calculateBMR(weight.weight_kg, profile.height_cm, age, profile.gender);
-      const tdee = calculateTDEE(bmr, profile.activity_level || 'moderate');
-      setBmrData({ bmr, tdee });
-    }
-  };
 
   const saveGoal = async (type: string, value: string) => {
     const num = parseFloat(value);

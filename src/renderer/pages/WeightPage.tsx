@@ -1,6 +1,6 @@
 import { Scale, Plus, Trash2 } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
-import { format, subDays, subMonths, subYears } from 'date-fns';
+import { format, subDays, subMonths, subYears, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 import { Card, Button, Input } from '../components/ui';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
@@ -48,6 +48,7 @@ export function WeightPage() {
   const addEntry = async () => {
     if (!weight) return;
     let weightKg = parseFloat(weight);
+    if (isNaN(weightKg) || weightKg <= 0) return;
     if (unitSystem === 'imperial') weightKg = weightKg / 2.20462;
     await window.electronAPI.addWeight(date, Math.round(weightKg * 10) / 10, notes || undefined);
     toast.success('Weight logged!');
@@ -69,7 +70,7 @@ export function WeightPage() {
 
   // Chart data
   const chartData = entries.map(e => ({
-    date: format(new Date(e.date), 'MMM d'),
+    date: format(parseISO(e.date), 'MMM d'),
     weight: unitSystem === 'imperial' ? +(e.weight_kg * 2.20462).toFixed(1) : e.weight_kg,
   }));
 
@@ -177,7 +178,7 @@ export function WeightPage() {
             {[...entries].reverse().map(e => (
               <div key={e.id} className="flex items-center justify-between py-2 px-2 rounded hover:bg-purple-500/5 group">
                 <div>
-                  <span className="text-sm font-medium">{format(new Date(e.date), 'MMM d, yyyy')}</span>
+                  <span className="text-sm font-medium">{format(parseISO(e.date), 'MMM d, yyyy')}</span>
                   {e.notes && <span className="text-xs text-[var(--muted)] ml-2">— {e.notes}</span>}
                 </div>
                 <div className="flex items-center gap-3">

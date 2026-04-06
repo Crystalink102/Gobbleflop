@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Search, Star, Clock, Globe, Plus } from 'lucide-react';
+import { toast } from 'sonner';
 import { Modal, Button, Input } from '../ui';
 import type { MealType } from '../../../shared/types';
 import { MEALS } from '../../constants/meals';
@@ -52,27 +53,33 @@ export function AddFoodModal({ open, onClose, mealType, date, onFoodLogged }: Ad
   useEffect(() => {
     if (!open) return;
     setSelectedMeal(mealType);
+    setTab('search');
     setQuery('');
     setResults([]);
     setServings('1');
+    setSearching(false);
     setManual({ name: '', calories: '', protein_g: '', carbs_g: '', fat_g: '', serving_size: '1', serving_unit: 'serving' });
-    window.electronAPI.getFavorites().then(setFavorites);
-    window.electronAPI.getRecentFoods().then(setRecentFoods);
+    window.electronAPI.getFavorites().then(setFavorites).catch(() => {});
+    window.electronAPI.getRecentFoods().then(setRecentFoods).catch(() => {});
   }, [open, mealType]);
 
   // Debounced search
   useEffect(() => {
-    if (!query.trim() || tab !== 'search') { setResults([]); return; }
+    if (!query.trim() || tab !== 'search') { setResults([]); setSearching(false); return; }
+    setSearching(true);
     const timer = setTimeout(async () => {
-      setSearching(true);
-      // Search local foods first, then API
-      const local = await window.electronAPI.searchFoods(query);
-      const api = await window.electronAPI.searchFoodApi(query);
-      // Merge: local first, then API results not already in local
-      const localNames = new Set(local.map((f: FoodResult) => f.name.toLowerCase()));
-      const merged = [...local, ...api.filter((f: FoodResult) => !localNames.has(f.name.toLowerCase()))];
-      setResults(merged);
-      setSearching(false);
+      try {
+        const local = await window.electronAPI.searchFoods(query);
+        const api = await window.electronAPI.searchFoodApi(query);
+        const localNames = new Set((local || []).map((f: FoodResult) => f.name.toLowerCase()));
+        const merged = [...(local || []), ...(api || []).filter((f: FoodResult) => !localNames.has(f.name.toLowerCase()))];
+        setResults(merged);
+      } catch (err) {
+        console.error('Food search failed:', err);
+        setResults([]);
+      } finally {
+        setSearching(false);
+      }
     }, 400);
     return () => clearTimeout(timer);
   }, [query, tab]);
@@ -111,32 +118,41 @@ export function AddFoodModal({ open, onClose, mealType, date, onFoodLogged }: Ad
 
   const logManual = async () => {
     const mult = parseFloat(manual.serving_size) || 1;
-    if (!manual.name.trim()) return;
+    if (!manual.name.trim()) {
+      toast.error('Food name is required');
+      return;
+    }
 
-    // Save as a custom food
+    const cals = parseFloat(manual.calories) || 0;
+    const pro = parseFloat(manual.protein_g) || 0;
+    const carb = parseFloat(manual.carbs_g) || 0;
+    const fat = parseFloat(manual.fat_g) || 0;
+
+    // Save as a custom food (per-serving values)
     const food = await window.electronAPI.createFood({
       name: manual.name,
       brand: null,
-      serving_size: mult,
+      serving_size: 1,
       serving_unit: manual.serving_unit,
-      calories: parseFloat(manual.calories) || 0,
-      protein_g: parseFloat(manual.protein_g) || 0,
-      carbs_g: parseFloat(manual.carbs_g) || 0,
-      fat_g: parseFloat(manual.fat_g) || 0,
+      calories: cals,
+      protein_g: pro,
+      carbs_g: carb,
+      fat_g: fat,
       fiber_g: 0, sugar_g: 0, sodium_mg: 0,
       is_favorite: 0, source: 'manual', external_id: null,
     });
 
+    // Apply serving multiplier to logged entry
     await window.electronAPI.addFoodLogEntry({
       food_id: food.id,
       date,
       meal_type: selectedMeal,
       food_name: food.name,
-      servings: 1,
-      calories: food.calories,
-      protein_g: food.protein_g,
-      carbs_g: food.carbs_g,
-      fat_g: food.fat_g,
+      servings: mult,
+      calories: cals * mult,
+      protein_g: pro * mult,
+      carbs_g: carb * mult,
+      fat_g: fat * mult,
       fiber_g: 0, sugar_g: 0, sodium_mg: 0,
       notes: null,
     });

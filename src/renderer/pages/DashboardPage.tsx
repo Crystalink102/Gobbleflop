@@ -1,4 +1,4 @@
-import { LayoutDashboard, Utensils, Flame, TrendingDown } from 'lucide-react';
+import { LayoutDashboard, Flame } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
 import { format, subDays } from 'date-fns';
 import { useDate } from '../context/DateContext';
@@ -18,39 +18,47 @@ export function DashboardPage() {
   const [goals, setGoals] = useState<Record<string, number>>({});
   const [weightTrend, setWeightTrend] = useState<any[]>([]);
   const [latestWeight, setLatestWeight] = useState<number | null>(null);
+  const [unitSystem, setUnitSystem] = useState('imperial');
 
   const loadData = useCallback(async () => {
-    const [food, exercise, activeGoals, weights, latest] = await Promise.all([
-      window.electronAPI.getFoodLog(dateString),
-      window.electronAPI.getExerciseByDate(dateString),
-      window.electronAPI.getActiveGoals(),
-      window.electronAPI.getWeightRange(
-        format(subDays(new Date(), 30), 'yyyy-MM-dd'),
-        format(new Date(), 'yyyy-MM-dd')
-      ),
-      window.electronAPI.getLatestWeight(),
-    ]);
+    try {
+      const [food, exercise, activeGoals, weights, latest, profile] = await Promise.all([
+        window.electronAPI.getFoodLog(dateString),
+        window.electronAPI.getExerciseByDate(dateString),
+        window.electronAPI.getActiveGoals(),
+        window.electronAPI.getWeightRange(
+          format(subDays(new Date(), 30), 'yyyy-MM-dd'),
+          format(new Date(), 'yyyy-MM-dd')
+        ),
+        window.electronAPI.getLatestWeight(),
+        window.electronAPI.getProfile(),
+      ]);
 
-    setFoodLog(food);
-    setExercises(exercise);
-    setLatestWeight(latest?.weight_kg || null);
+      setFoodLog(food || []);
+      setExercises(exercise || []);
+      setLatestWeight(latest?.weight_kg || null);
+      if (profile) setUnitSystem(profile.unit_system || 'imperial');
 
-    const goalMap: Record<string, number> = {};
-    activeGoals.forEach((g: any) => { goalMap[g.goal_type] = g.target_value; });
-    setGoals(goalMap);
+      const goalMap: Record<string, number> = {};
+      (activeGoals || []).forEach((g: any) => { goalMap[g.goal_type] = g.target_value; });
+      setGoals(goalMap);
 
-    setWeightTrend(weights.map((w: any) => ({ weight: w.weight_kg })));
-  }, [dateString]);
+      setWeightTrend((weights || []).map((w: any) => ({
+        weight: unitSystem === 'imperial' ? +(w.weight_kg * 2.20462).toFixed(1) : w.weight_kg,
+      })));
+    } catch (err) {
+      console.error('Dashboard load failed:', err);
+    }
+  }, [dateString, unitSystem]);
 
   useEffect(() => { loadData(); }, [loadData]);
 
-  // Calculate totals
   const totals = foodLog.reduce(
     (acc, e) => ({
-      calories: acc.calories + e.calories,
-      protein: acc.protein + e.protein_g,
-      carbs: acc.carbs + e.carbs_g,
-      fat: acc.fat + e.fat_g,
+      calories: acc.calories + (e.calories || 0),
+      protein: acc.protein + (e.protein_g || 0),
+      carbs: acc.carbs + (e.carbs_g || 0),
+      fat: acc.fat + (e.fat_g || 0),
     }),
     { calories: 0, protein: 0, carbs: 0, fat: 0 }
   );
@@ -59,11 +67,14 @@ export function DashboardPage() {
   const exerciseMins = exercises.reduce((s, e) => s + (e.duration_minutes || 0), 0);
   const calorieGoal = goals.daily_calories || 2000;
   const netCalories = totals.calories - exerciseCals;
+  const weightUnit = unitSystem === 'imperial' ? 'lbs' : 'kg';
 
-  // Meal summaries
+  const displayWeight = (kg: number) =>
+    unitSystem === 'imperial' ? (kg * 2.20462).toFixed(1) : kg.toFixed(1);
+
   const mealTotals = MEALS.map(m => ({
     ...m,
-    calories: foodLog.filter(e => e.meal_type === m.type).reduce((s, e) => s + e.calories, 0),
+    calories: foodLog.filter(e => e.meal_type === m.type).reduce((s, e) => s + (e.calories || 0), 0),
     count: foodLog.filter(e => e.meal_type === m.type).length,
   }));
 
@@ -105,7 +116,7 @@ export function DashboardPage() {
             <h3 className="text-sm font-semibold">Weight</h3>
             {latestWeight && (
               <span className="text-lg font-bold text-purple-400">
-                {(latestWeight * 2.20462).toFixed(1)} lbs
+                {displayWeight(latestWeight)} {weightUnit}
               </span>
             )}
           </div>
@@ -120,10 +131,7 @@ export function DashboardPage() {
               <p className="text-xs text-[var(--muted)]">Log weight to see trends</p>
             </div>
           )}
-          <button
-            onClick={() => navigate('/weight')}
-            className="w-full mt-2 text-xs text-purple-400 hover:text-purple-300 transition-colors"
-          >
+          <button onClick={() => navigate('/weight')} className="w-full mt-2 text-xs text-purple-400 hover:text-purple-300 transition-colors">
             View Details →
           </button>
         </Card>
@@ -132,11 +140,7 @@ export function DashboardPage() {
       {/* Meal Cards */}
       <div className="grid grid-cols-4 gap-3 mt-4">
         {mealTotals.map(m => (
-          <button
-            key={m.type}
-            onClick={() => navigate('/food-log')}
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-3 text-left hover:border-purple-500/30 transition-colors"
-          >
+          <button key={m.type} onClick={() => navigate('/food-log')} className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-3 text-left hover:border-purple-500/30 transition-colors">
             <div className="flex items-center gap-2 mb-1">
               <span>{m.icon}</span>
               <span className="text-xs font-medium">{m.label}</span>
@@ -147,7 +151,6 @@ export function DashboardPage() {
         ))}
       </div>
 
-      {/* Exercise Summary */}
       {exercises.length > 0 && (
         <Card className="mt-4">
           <div className="flex items-center justify-between">

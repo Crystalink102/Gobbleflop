@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   resolve: {
     conditions: ['node'],
-    mainFields: ['module', 'jsdoc', 'main'],
+    mainFields: ['module', 'main'],
   },
   build: {
     rollupOptions: {

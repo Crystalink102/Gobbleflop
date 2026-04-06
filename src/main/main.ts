@@ -51,9 +51,10 @@ app.on('ready', () => {
 });
 
 app.on('window-all-closed', () => {
-  closeDb();
   if (process.platform !== 'darwin') app.quit();
 });
+
+app.on('before-quit', () => closeDb());
 
 app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();

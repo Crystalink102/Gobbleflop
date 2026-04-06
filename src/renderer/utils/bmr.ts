@@ -30,7 +30,8 @@ export function getCalorieSuggestions(tdee: number) {
 }
 
 export function calculateAge(dob: string): number {
-  const birth = new Date(dob);
+  const birth = new Date(dob + 'T00:00:00');
+  if (isNaN(birth.getTime())) return 0;
   const now = new Date();
   let age = now.getFullYear() - birth.getFullYear();
   if (now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) {
