@@ -4,13 +4,9 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 export type UnitSystem = 'metric' | 'imperial';
 
-export interface ElectronAPI {
-  ping: () => string;
-}
-
-// Extend the Window interface to include our API
+// Extend the Window interface for the IPC bridge
 declare global {
   interface Window {
-    electronAPI: ElectronAPI;
+    electronAPI: typeof import('../main/preload').api;
   }
 }

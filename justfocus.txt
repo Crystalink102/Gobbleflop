@@ -15,28 +15,24 @@ Title: Project Scaffolding - Electron Forge + Vite + TypeScript
 Technical Details:
 Initialized the Gobbleflop project using Electron Forge with
 Vite bundler and TypeScript. Set up the base project structure
-with src/main (Electron main process), src/renderer (React
-frontend), and src/shared (shared types/constants). Configured
-forge.config.ts with Squirrel maker for Windows .exe builds,
-Vite plugin for hot-reload dev experience, and Fuses plugin
-for security.
+with src/main, src/renderer, and src/shared. Configured
+forge.config.ts with Squirrel maker for Windows .exe builds.
 
 Dev Commentary:
-Derek Plimpton had been planning this moment for weeks. Today
-was the day. He'd cleared his schedule, brewed a full pot of
-coffee, and even put his phone in a drawer. "Gobbleflop," he
-whispered to himself, cracking his knuckles. "Today, you are
-born." He opened his terminal, typed the scaffold command, and
-watched the dependencies install with the quiet satisfaction of
-a man who had finally, FINALLY, carved out time to code. The
-project initialized perfectly. Directory structure: immaculate.
-TypeScript config: pristine. He leaned back in his chair and
-smiled. Then his neighbor's parrot escaped and flew through his
-open window, landing directly on his keyboard and somehow
-mass-deleting his .gitignore. It took him 45 minutes to coax
-the bird out with crackers. But the scaffold? The scaffold
-survived. Electron Forge with Vite and TypeScript, ready to go.
-Small victories.
+I had been planning this moment for weeks. Today was the day. I
+cleared my schedule, brewed a full pot of coffee, and even put
+my phone in a drawer. "Gobbleflop," I whispered to myself,
+cracking my knuckles. "Today, you are born." I opened my
+terminal, typed the scaffold command, and watched the
+dependencies install with the quiet satisfaction of a man who
+had finally, FINALLY, carved out time to code. The project
+initialized perfectly. Directory structure: immaculate.
+TypeScript config: pristine. I leaned back in my chair and
+smiled. Then my neighbor's parrot escaped and flew through my
+open window, landing directly on my keyboard and somehow
+mass-deleting my .gitignore. It took me 45 minutes to coax the
+bird out with crackers. But the scaffold? The scaffold survived.
+-dev (the parrot's name is Gerald and I hate him)
 
 ════════════════════════════════════════════════════════════════
 
@@ -45,28 +41,23 @@ Date: 2026-04-05
 Title: Tailwind CSS v4 with Purple/Black/White Theme + Dark Mode
 ────────────────────────────────────────────────────────────────
 Technical Details:
-Installed and configured Tailwind CSS v4 with @tailwindcss/vite
-plugin. Created a custom theme in index.css using @theme
-directive with purple palette (50-900), yellow accent colors,
-and semantic surface/card/border/text/muted tokens for both
-light and dark modes. Dark mode activates via the 'dark' class
-on the root HTML element.
+Installed Tailwind CSS v4 with @tailwindcss/vite plugin. Custom
+theme with purple palette, yellow accents, and dark/light mode
+semantic tokens.
 
 Dev Commentary:
-After the parrot incident, Derek regrouped. He'd found three
-crackers stuck between his Q and W keys but refused to let it
-slow him down. "Colors," he said firmly. "Purple, white, black.
-Yellow for pizzazz. I can do this." And he did. He configured a
-gorgeous theme system — custom CSS tokens, dark mode support,
-the works. Every shade of purple from the palest lavender to
-the deepest royal. He was genuinely proud. Then the power went
-out. Not in the whole neighborhood — just his apartment.
-Specifically, just the outlet his computer was plugged into.
-The electrician said it was "the strangest targeted outage"
-he'd ever seen. Derek lost nothing thanks to auto-save, but he
-did lose two hours waiting for the repair. When the lights came
-back on, he double-checked: the theme was still there. Purple,
-white, black, yellow. Perfect.
+After the parrot incident, I regrouped. Found three crackers
+stuck between my Q and W keys but refused to let it slow me
+down. "Colors," I said firmly. "Purple, white, black. Yellow
+for pizzazz. I can do this." And I did. Every shade of purple
+from the palest lavender to the deepest royal. Then the power
+went out. Not in the whole neighborhood — just my apartment.
+Specifically, just the outlet my computer was plugged into. The
+electrician said it was "the strangest targeted outage" he'd
+ever seen. I lost nothing thanks to auto-save, but I did lose
+two hours. When the lights came back on, I double-checked: the
+theme was still there. Purple, white, black, yellow. Perfect.
+-dev (I'm starting to think the universe has a personal vendetta)
 
 ════════════════════════════════════════════════════════════════
 
@@ -75,28 +66,21 @@ Date: 2026-04-05
 Title: ThemeContext + ThemeToggle Component
 ────────────────────────────────────────────────────────────────
 Technical Details:
-Created ThemeContext with ThemeProvider that manages
-dark/light/system mode preference, persists to localStorage,
-applies 'dark' class to document root, and listens for system
-preference changes. Built ThemeToggle component with
-Sun/Moon/Monitor icons that lets users switch between light,
-dark, and system themes.
+ThemeContext with dark/light/system mode, localStorage
+persistence, system preference listener. ThemeToggle with
+Sun/Moon/Monitor icons.
 
 Dev Commentary:
-Derek was on a roll now. ThemeContext, ThemeProvider,
-localStorage persistence — he was writing React like a man
-possessed. The toggle component came together beautifully:
-three little buttons, three little icons, one beautiful state
-management system. He tested it. Light mode: clean. Dark mode:
-sleek. System mode: responsive. Chef's kiss. He stood up to
-stretch and celebrate with a victory lap to the kitchen, where
-he discovered that his refrigerator had somehow ordered 47
-pounds of shrimp through a smart-home glitch. The delivery
-driver was already at the door. By the time Derek had sorted
-out the return, explained to three different customer service
-agents that he did NOT want the shrimp, and cleaned up the
-melted ice from the packaging that had leaked onto his doormat,
-it was almost midnight. But the theme system? Flawless.
+I was on a roll. ThemeContext, ThemeProvider, localStorage
+persistence — writing React like a man possessed. Three buttons,
+three icons, one beautiful state management system. Light mode:
+clean. Dark mode: sleek. System mode: responsive. Chef's kiss.
+Then I discovered my refrigerator had ordered 47 pounds of
+shrimp through a smart-home glitch. The delivery driver was
+already at the door. By the time I sorted the return with three
+different customer service agents, it was midnight. But the
+theme system? Flawless.
+-dev (I have disconnected the fridge from WiFi)
 
 ════════════════════════════════════════════════════════════════
 
@@ -105,31 +89,20 @@ Date: 2026-04-05
 Title: Sidebar Navigation with Collapsible Layout
 ────────────────────────────────────────────────────────────────
 Technical Details:
-Built the Sidebar component with navigation links for all 7
-pages (Dashboard, Food Log, Weight, Exercise, Goals, Reports,
-Settings). Uses react-router-dom NavLink with active state
-highlighting in purple. Sidebar is collapsible via a chevron
-button, shows icons-only when collapsed. Settings link and
-ThemeToggle live at the bottom. App name 'Gobbleflop' with frog
-emoji at the top.
+Sidebar with 7 NavLink items, active state purple highlighting,
+collapsible icon-only mode, ThemeToggle at bottom, frog emoji
+logo.
 
 Dev Commentary:
-The next morning, Derek woke up with renewed determination.
-"Sidebar day," he announced to his empty apartment (the parrot
-was gone, thankfully). He mapped out every navigation item —
-Dashboard, Food Log, Weight, Exercise, Goals, Reports,
-Settings — and coded them with smooth hover transitions, active
-state highlighting, and a satisfying collapse animation. The
-frog emoji next to "Gobbleflop" was a last-minute stroke of
-genius. He was feeling unstoppable. Then his landlord called.
-Apparently the building was being "temporarily evacuated"
-because someone on the third floor had been illegally breeding
-ferrets and one had chewed through a gas line. Derek grabbed
-his laptop and worked from a Panera Bread for four hours. The
-sidebar was worth it. Seven crisp navigation links, a purple
-highlight on the active page, and a collapse button that tucks
-everything into a slim icon rail. He'd code in a war zone if
-he had to.
+"Sidebar day," I announced to my empty apartment. Seven nav
+items coded with smooth hover transitions and a satisfying
+collapse animation. The frog emoji next to "Gobbleflop" was
+genius. Then my landlord called — building evacuated because
+someone on the third floor was illegally breeding ferrets and
+one chewed through a gas line. I grabbed my laptop and worked
+from Panera for four hours. Seven crisp navigation links, a
+purple highlight on the active page. I'd code in a war zone.
+-dev (eleven ferrets. ELEVEN.)
 
 ════════════════════════════════════════════════════════════════
 
@@ -138,33 +111,17 @@ Date: 2026-04-05
 Title: React Router Setup with 7 Stub Pages
 ────────────────────────────────────────────────────────────────
 Technical Details:
-Set up HashRouter with Routes for all 7 pages: Dashboard (/),
-Food Log (/food-log), Weight (/weight), Exercise (/exercise),
-Goals (/goals), Reports (/reports), and Settings (/settings).
-Each page is a stub with a header (icon + title) and a
-placeholder Card. Settings page already includes a working
-ThemeToggle. App.tsx wraps everything in ThemeProvider,
-DateProvider, and HashRouter with a flex layout (sidebar +
-scrollable main area). Added Sonner toast provider.
+HashRouter with 7 routes, stub pages with icons and placeholder
+Cards. App.tsx wraps ThemeProvider > DateProvider > HashRouter.
+Sonner toast provider added.
 
 Dev Commentary:
-Back from Panera (the ferret situation was resolved — apparently
-they found eleven of them), Derek set up the routing. HashRouter
-because Electron plays nice with hash-based URLs. Seven routes,
-seven pages, each one a clean stub ready to be built out. The
-Settings page even had a working theme toggle already. He wired
-up the App component as the grand orchestrator — ThemeProvider
-wrapping DateProvider wrapping HashRouter wrapping the whole
-layout. It was architecturally beautiful. He clicked through
-every page. Dashboard: placeholder. Food Log: placeholder.
-Weight: placeholder. All loading instantly, all looking clean
-with their purple icons. Then his ex texted him asking if he
-still had her waffle iron. He did not have her waffle iron. This
-led to a 90-minute text argument about waffle iron custody that
-somehow devolved into a debate about whether waffles or pancakes
-are superior. Derek is team waffle, for the record. But the
-routing? Seven for seven. Every page loads. Navigation works.
-The app is real.
+Back from Panera (all eleven ferrets accounted for), I set up
+routing. Seven routes, seven pages, each a clean stub. Then my
+ex texted asking about her waffle iron. I don't have it. This
+led to a 90-minute argument that devolved into waffles vs
+pancakes. But the routing? Seven for seven. Every page loads.
+-dev (waffles > pancakes and I will die on this hill)
 
 ════════════════════════════════════════════════════════════════
 
@@ -173,33 +130,20 @@ Date: 2026-04-05
 Title: Base UI Primitives - Button, Card, Input, Modal
 ────────────────────────────────────────────────────────────────
 Technical Details:
-Created four reusable UI components: Button (4 variants:
-primary/purple, secondary/outlined, accent/yellow,
-ghost/transparent), Card (rounded container with border and
-themed background), Input (with optional label, focus ring in
-purple), and Modal (overlay with backdrop click-to-close,
-Escape key handler, close button). All components use CSS
-custom properties for theme awareness and support className
-extension.
+Four reusable components: Button (4 variants), Card, Input
+(with label), Modal (backdrop + escape-to-close). All theme-
+aware with CSS custom properties.
 
 Dev Commentary:
-Derek decided to knock out the UI primitives in one focused
-session. Button with four variants — primary purple for main
-actions, accent yellow for the important stuff, secondary for
-supporting roles, ghost for the subtle plays. Card component,
-clean and simple. Input with a purple focus ring that just
-*feels* right. Modal with backdrop blur, escape-to-close, the
-whole nine yards. He was in the zone. Pure flow state. His
-fingers were flying. Then his smoke detector went off. Not
-because of smoke — because a spider had crawled inside the
-sensor. The fire department came. Two trucks. Derek stood on
-the sidewalk in his socks, laptop under his arm, watching a
-firefighter extract a single wolf spider from his
-ceiling-mounted smoke detector. "Does this happen often?" the
-firefighter asked. "You have no idea," Derek replied. Back
-inside, he exported all four components from a clean barrel
-file. Button, Card, Input, Modal. The building blocks of
-Gobbleflop, assembled against all odds.
+Knocked out the UI primitives in one focused session. I was in
+the zone. Pure flow state. Fingers flying. Then my smoke
+detector went off because a spider crawled inside the sensor.
+Fire department came. Two trucks. I stood on the sidewalk in my
+socks watching a firefighter extract a wolf spider from my
+ceiling. "Does this happen often?" he asked. "You have no
+idea," I said. Button, Card, Input, Modal — all exported clean.
+-dev (the spider lived. they released him in the park. good for
+him I guess)
 
 ════════════════════════════════════════════════════════════════
 
@@ -208,28 +152,272 @@ Date: 2026-04-05
 Title: DateContext for Global Date Navigation
 ────────────────────────────────────────────────────────────────
 Technical Details:
-Created DateContext with DateProvider that manages the globally
-selected date across the app. Provides selectedDate (Date
-object), dateString (YYYY-MM-DD for DB queries), navigation
-functions (goToNextDay, goToPrevDay, goToToday, setDate), and
-isCurrentDay boolean. Uses date-fns for date manipulation.
+DateContext with DateProvider managing selected date, YYYY-MM-DD
+string, prev/next/today navigation, isCurrentDay flag. Uses
+date-fns.
 
 Dev Commentary:
-With the UI primitives done, Derek moved on to the DateContext.
-Every page in Gobbleflop needs to know what day the user is
-looking at — food log, weight, exercise, all of it keyed to a
-date. He built it clean: a context provider with
-prev/next/today navigation, a formatted date string for
-database queries, and a handy isCurrentDay flag. Date-fns
-handling all the heavy lifting. Simple, elegant, done. He saved
-the file and leaned back, feeling genuinely good about his
-progress. Then he got a jury duty summons. For tomorrow. The
-courthouse was 45 minutes away. He spent the rest of the
-evening ironing a shirt he hadn't worn since 2024 and trying to
-remember where he'd parked his car (it had been so long since
-he'd driven it that he'd genuinely forgotten which street it
-was on). Found it three blocks away with a parking ticket on
-the windshield. But the DateContext? Rock solid. Every page in
-the app can now navigate dates in perfect harmony.
+Every page needs to know what day the user is looking at. I
+built it clean: context provider, prev/next/today nav, formatted
+date string for DB queries. Simple, elegant, done. Then I got a
+jury duty summons. For tomorrow. Courthouse 45 minutes away. I
+spent the evening ironing a shirt from 2024 and trying to find
+my car. Found it three blocks away with a parking ticket. But
+the DateContext? Rock solid.
+-dev (I'm starting to keep a list of obstacles. the list is
+getting long.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #8 — ADDITION
+Date: 2026-04-05
+Title: SQLite Database with Full Schema + Migration System
+────────────────────────────────────────────────────────────────
+Technical Details:
+better-sqlite3 with electron-rebuild, WAL mode, foreign keys.
+Inline migration system creates 7 tables: user_profile, foods,
+food_log, weight_log, exercise_log, goals, daily_summary. All
+indexed and properly constrained.
+
+Dev Commentary:
+Jury duty was a bust — sat in a room for six hours, never called.
+But today was database day. Seven tables. User profile with a
+single-row constraint. Foods with favorite indexing. Food log
+with denormalized macros. Weight log with upsert. Goals with
+partial unique index. Daily summary cache. WAL mode for speed.
+I was in the zone. Then a pipe burst in the apartment above
+mine. Slow, insidious drip I didn't notice until my ceiling
+started sagging directly over my desk. Three hours of furniture
+moving and waiting for the plumber. My schema survived without
+a single corrupted byte. Can't say the same for my drywall.
+-dev (the plumber said "at least it wasn't the sewage line" as
+if that was supposed to comfort me)
+
+════════════════════════════════════════════════════════════════
+
+LOG #9 — ADDITION
+Date: 2026-04-05
+Title: Full IPC Architecture - 8 Handler Modules + Preload Bridge
+────────────────────────────────────────────────────────────────
+Technical Details:
+8 IPC handler modules, 6 repository modules, shared channel
+constants, preload with 30+ typed API methods. All registered
+on app ready.
+
+Dev Commentary:
+With the ceiling patched (duct tape and prayers), I dove into
+the IPC architecture — the nervous system of the whole app.
+Eight handler modules, six repos, every channel typed, over 30
+API methods in the preload bridge. Profile, food, food log,
+weight, exercise, goals, summary, USDA API. Every one using
+invoke/handle for proper async. App booted clean. Then my
+internet went out. Just mine. ISP said there was "an anomaly"
+they "couldn't explain." Technician scheduled for next week.
+NEXT WEEK. I'm on my phone's hotspot now. The IPC doesn't need
+internet though — it's all local SQLite. Small mercies.
+-dev (the "anomaly" is probably Gerald chewing cables somewhere)
+
+════════════════════════════════════════════════════════════════
+
+LOG #10 — ADDITION
+Date: 2026-04-05
+Title: Settings Page - Full Profile Form with Theme + Units
+────────────────────────────────────────────────────────────────
+Technical Details:
+Complete Settings page with profile form (name, DOB, gender,
+height, activity level), theme toggle, unit system selector
+(imperial/metric), save to SQLite. Unit conversion utilities
+(kg/lbs, cm/ft-in, km/miles).
+
+Dev Commentary:
+Settings page came together like a dream. Profile form, theme
+toggle, unit selector, save button that actually persists. I
+even built unit conversion utilities — everything metric
+internally, converted on display. I hit save and watched the
+toast pop: "Profile saved!" I nearly cried. Then my car got
+towed. The street I'd parked on had been designated a
+"temporary no-parking zone" for a movie shoot I knew nothing
+about. Impound lot closes at 5 PM. It was 5:03 PM. Car tomorrow,
+$275. The Settings page, however, is free and works beautifully.
+-dev (they were filming a car insurance commercial. the irony.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #11 — ADDITION
+Date: 2026-04-05
+Title: Food Log Page - Complete Meal Tracking System
+────────────────────────────────────────────────────────────────
+Technical Details:
+Full Food Log page with DateNavigator, four collapsible meal
+sections, FoodLogItem with hover-delete, AddFoodModal with
+search + manual tabs, USDA API, favorites/recent, serving
+adjuster, auto meal-type by time, daily totals bar.
+
+Dev Commentary:
+I got my car back. $275 and a receipt with a smiley face. I
+channeled the rage into the Food Log — the heart of Gobbleflop.
+Four meal sections. Search modal hitting local DB AND USDA API
+simultaneously. Quick-select servings. Auto-detect meal type by
+time. Then my HOA scheduled a "routine plumbing inspection" for
+tomorrow, 7 AM to 5 PM. The Food Log, though — you search
+"chicken breast," nutrition auto-fills, tap to log, instant.
+-dev (I am going to hide my laptop from the plumbing inspectors)
+
+════════════════════════════════════════════════════════════════
+
+LOG #12 — ADDITION
+Date: 2026-04-05
+Title: USDA FoodData Central API Integration
+────────────────────────────────────────────────────────────────
+Technical Details:
+USDA FoodData Central API for food search. Main process HTTP
+to avoid CORS. Extracts all macros from nutrient arrays. Local
+results merge first, API supplements. Auto-save on log.
+Debounced 400ms.
+
+Dev Commentary:
+The plumbing inspection lasted NINE HOURS. They found nothing.
+The moment they left, I wired up the USDA food API. Free,
+comprehensive, government-backed nutrition data. Debounced at
+400ms. Local results first, API fills gaps. When you log an API
+food, it saves locally for next time. The API was the easy part.
+The plumbing inspection was the hard part.
+-dev (they said they might come back next month. considering moving.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #13 — ADDITION
+Date: 2026-04-05
+Title: Weight Tracking Page with Line Chart
+────────────────────────────────────────────────────────────────
+Technical Details:
+Weight page with entry form, Recharts line chart with 6 time
+ranges, goal weight reference line, stats display, scrollable
+history with delete. Imperial/metric display. Upserts same-day.
+
+Dev Commentary:
+My neighbor started a full kitchen remodel. Jackhammering 8 AM
+to 6 PM. I coded the entire weight chart with noise-canceling
+headphones at max, fourth coffee, dust particles floating from
+my ceiling. The chart renders beautifully. Smooth purple line,
+golden goal line. Built in a war zone.
+-dev (renovation estimate: "four to six weeks." I need to move.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #14 — ADDITION
+Date: 2026-04-05
+Title: Exercise Logging with MET-Based Calorie Estimation
+────────────────────────────────────────────────────────────────
+Technical Details:
+Exercise page with 9 exercise types + MET values, auto calorie
+estimation, weekly bar chart, today's exercise list with icons.
+MET * weight_kg * (duration/60).
+
+Dev Commentary:
+Between jackhammer sessions I built exercise logging. Nine types
+with accurate MET values. Auto-calorie calculation from your
+actual weight. Weekly bar chart. Then someone set off a smoke
+bomb in the stairwell as a "prank." Stood outside for an hour.
+The spider firefighter recognized me. "Still coding?" "Always."
+-dev (they never caught the smoke bomber. I suspect Gerald.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #15 — ADDITION
+Date: 2026-04-05
+Title: Goals Page with BMR/TDEE Calculator
+────────────────────────────────────────────────────────────────
+Technical Details:
+Goals page with calorie goal, macro targets, weight goal,
+exercise goal. Mifflin-St Jeor BMR calculator auto-pulls
+profile + weight. Five calorie suggestions, one-click apply.
+
+Dev Commentary:
+My neighbor's renovation entered "tile cutting" phase. Louder
+than jackhammering. Built the entire goals system through it.
+BMR calculator, TDEE with activity multipliers, five calorie
+suggestions. Then the internet came back only to die again
+because a squirrel got into the junction box. A SQUIRREL.
+-dev (first Gerald, now squirrels. the animals have declared war.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #16 — ADDITION
+Date: 2026-04-05
+Title: Dashboard - Calorie Ring, Macros, Weight Trend, Meal Cards
+────────────────────────────────────────────────────────────────
+Technical Details:
+Dashboard with CalorieRing SVG, MacroBar progress bars, weight
+sparkline, four meal summary cards, exercise summary. All data
+via parallel Promise.all IPC calls.
+
+Dev Commentary:
+Built the CalorieRing from scratch — SVG circles, offsets,
+transitions, turns red when over goal. Macro bars, weight
+sparkline, meal cards. Gorgeous. Then a certified letter: my
+street is getting "emergency sewer maintenance" for two weeks.
+My toilet made a concerning noise. The dashboard has no plumbing
+dependencies. It runs on SQLite and dreams.
+-dev (I have purchased a bucket. just in case.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #17 — ADDITION
+Date: 2026-04-05
+Title: Reports Page - Period Stats, Calorie Chart, Macro Pie
+────────────────────────────────────────────────────────────────
+Technical Details:
+Reports page with period selector, daily calories bar chart +
+goal line, stats grid, macro donut pie chart, weight progress.
+Uses daily_summary cache for fast aggregation.
+
+Dev Commentary:
+Built Reports during the first sewer "disruption." Bar chart
+with golden goal line. Stats grid. Donut macro pie chart. Weight
+summary. All from the daily_summary cache table — instant loads.
+The sewer resolved at 3 PM and by then Reports was perfect.
+-dev (the bucket was not needed. today was a good day. relatively.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #18 — ADDITION
+Date: 2026-04-05
+Title: Data Export + About Section in Settings
+────────────────────────────────────────────────────────────────
+Technical Details:
+JSON data export in Settings. Exports all food logs, weights,
+exercises, goals, profile. About section with version. New
+getAllFoodLogs IPC endpoint.
+
+Dev Commentary:
+Quick addition — one-button data export. Everything in clean
+JSON. Also an About section because even sewer-adjacent apps
+deserve a version number. The renovation upstairs paused — wrong
+countertops ordered. Blessed silence. Used it to write this
+entry in peace for the first time in days.
+-dev (the silence won't last. it never does.)
+
+════════════════════════════════════════════════════════════════
+
+LOG #19 — FIX
+Date: 2026-04-05
+Title: QA Pass - 5 Bug Fixes Across Database and UI
+────────────────────────────────────────────────────────────────
+Technical Details:
+Fixed CalorieRing missing relative positioning. Fixed USDA sugar
+nutrient ID (2000->2001). Added empty fields guard to 3 update
+functions. Fixed data export wrong API call.
+
+Dev Commentary:
+QA day. Every file, detective-style. Five bugs. CalorieRing text
+floating in space. USDA pulling fructose instead of sugar. Three
+update functions generating invalid SQL on empty objects. Export
+calling the wrong API. All fixed. Three clean QA passes. Then
+the elevator broke. I live on the seventh floor. "Three to five
+business days." Climbed stairs with groceries. Verified every
+bug was squashed. The elevator may be broken but Gobbleflop is
+not.
+-dev (leg day every day now I guess)
 
 ════════════════════════════════════════════════════════════════

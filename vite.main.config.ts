@@ -5,4 +5,9 @@ export default defineConfig({
     conditions: ['node'],
     mainFields: ['module', 'jsdoc', 'main'],
   },
+  build: {
+    rollupOptions: {
+      external: ['better-sqlite3'],
+    },
+  },
 });
