@@ -368,3 +368,31 @@ not want this app to exist.
 -dev (I'm going to frame the first screenshot of the installed app)
 
 ════════════════════════════════════════════════════════════════
+
+LOG #21 — Massive Bug Hunt - 20+ Fixes
+────────────────────────────────────────────────────────────────
+What Changed: Sent ten quality checkers through the entire app.
+Found over 20 problems: food search returning zero nutrition,
+dates showing wrong day, home screen crashing, manual entry not
+counting servings, search freezing, weight stuck in pounds, and
+more. All fixed.
+
+I sent TEN quality checkers through the app at the same time.
+Like a SWAT team clearing a building room by room. They came
+back with a report that made my stomach drop. The food search
+was returning ZERO for every nutrient. Calories? Zero. Protein?
+Zero. Turns out the government's database sends the info with a
+slightly different label than what I was looking for. Every food
+was basically a ghost. And that was just the START. Dates wrong
+for anyone in America. Home screen crashing on empty data.
+Manual food entry not counting servings. Search could permanently
+freeze. Weight stuck showing pounds. Three hours of fixes while
+my neighbor resumed tile cutting at 9 PM on a SATURDAY. Twenty-
+plus fixes later, everything works. Then my power flickered —
+just enough to restart my router and reset my internet settings
+back to broken. I had to borrow my neighbor's WiFi. Gerald the
+parrot was on his shoulder, staring at me.
+-dev (Gerald and I made eye contact for ten seconds. I think he
+knows what he did.)
+
+════════════════════════════════════════════════════════════════

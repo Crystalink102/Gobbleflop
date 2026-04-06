@@ -447,3 +447,37 @@ of pure, stubborn persistence.
 -dev (I'm going to frame the first screenshot of the installed app)
 
 ════════════════════════════════════════════════════════════════
+
+LOG #21 — FIX
+Date: 2026-04-05
+Title: Massive Bug Fix Sweep - 20+ Fixes from 10-Agent QA
+────────────────────────────────────────────────────────────────
+Technical Details:
+10 parallel QA agents audited every file. Fixed: USDA API field
+name mismatch (all nutrition = 0), Vite outDir breaking builds,
+closeDb macOS crash, timezone date parsing across 4 pages,
+Dashboard null crashes, AddFoodModal manual entry macros not
+multiplied, search freeze on API failure, GoalsPage weight
+units, ReportsPage hardcoded lbs, cmToFeetInches 5'12" bug,
+calculateAge NaN on invalid dates, setGoal race condition, and
+more. 16 files changed, 20+ individual fixes.
+
+Dev Commentary:
+I deployed TEN quality checkers simultaneously. They came back
+with a report that made my stomach drop. The USDA food search
+was returning ZERO for every nutrient. Calories? Zero. Protein?
+Zero. The government's API sends data in a field called
+"nutrientNumber" and I was looking for "nutrientId." Every USDA
+food was a ghost. And that was just the START. Dates showing
+wrong in US timezones. Dashboard crashing on empty data. Manual
+food entry not multiplying by servings. Search permanently
+freezing. Weight hardcoded to pounds. Three hours of fixes while
+my neighbor resumed tile cutting at 9 PM. On a SATURDAY. Twenty-
+plus fixes later, every page, every feature works. Then my power
+flickered — just enough to restart my router and reset DNS back
+to broken. Had to borrow my neighbor's WiFi to get back online.
+Gerald was sitting on his shoulder, staring at me.
+-dev (Gerald and I made eye contact for ten seconds. I think he
+knows what he did.)
+
+════════════════════════════════════════════════════════════════
