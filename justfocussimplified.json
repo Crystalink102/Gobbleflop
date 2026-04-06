@@ -1,0 +1,158 @@
+{
+  "appName": "Gobbleflop",
+  "developer": "Derek Plimpton",
+  "changelog": [
+    {
+      "log": 1,
+      "type": "addition",
+      "title": "Created the App",
+      "date": "2026-04-05",
+      "details": "Set up the empty app project — the foundation everything else gets built on.",
+      "devCommentary": "I had been planning this moment for weeks. Today was the day. I cleared my schedule, brewed a full pot of coffee, and even put my phone in a drawer. 'Gobbleflop,' I whispered to myself, cracking my knuckles. 'Today, you are born.' I sat down at my computer and got to work. Everything was going perfectly. The app was taking shape. I leaned back in my chair and smiled. Then my neighbor's parrot escaped and flew through my open window, landing directly on my keyboard and somehow deleting a bunch of my work. It took me 45 minutes to coax the bird out with crackers. But the app? The app survived. Small victories. -dev (the parrot's name is Gerald and I hate him)"
+    },
+    {
+      "log": 2,
+      "type": "addition",
+      "title": "Made the App Look Pretty - Purple Theme",
+      "date": "2026-04-05",
+      "details": "Set up all the colors: purple as the main color, white and black for backgrounds, yellow for special buttons. Added dark mode and light mode.",
+      "devCommentary": "After the parrot incident, I regrouped. Found three crackers stuck between my keyboard keys but refused to let it slow me down. 'Colors,' I said firmly. 'Purple, white, black. Yellow for pizzazz. I can do this.' And I did. I set up a gorgeous color scheme — every shade of purple from the palest lavender to the deepest royal. I was genuinely proud. Then the power went out. Not in the whole neighborhood — just my apartment. Specifically, just the outlet my computer was plugged into. The electrician said it was 'the strangest targeted outage' he'd ever seen. I lost nothing thanks to auto-save, but I did lose two hours waiting for the repair. When the lights came back on, I double-checked: the colors were still there. Perfect. -dev (I'm starting to think the universe has a personal vendetta)"
+    },
+    {
+      "log": 3,
+      "type": "addition",
+      "title": "Added Dark/Light Mode Switch",
+      "date": "2026-04-05",
+      "details": "Built a toggle that lets you switch between dark mode, light mode, or automatically matching your computer's setting. Remembers your choice.",
+      "devCommentary": "I was on a roll. Built a beautiful little toggle — three buttons with a sun, moon, and monitor icon. Tap one to pick your vibe. It remembers your choice forever. I tested it. Light mode: clean and bright. Dark mode: sleek and moody. Perfect. I stood up to celebrate with a trip to the kitchen, where I discovered that my refrigerator had somehow ordered 47 pounds of shrimp through a smart-home glitch. The delivery driver was already at the door. By the time I sorted out the return with three different customer service agents, it was almost midnight. But the toggle? Flawless. -dev (I have disconnected the fridge from WiFi)"
+    },
+    {
+      "log": 4,
+      "type": "addition",
+      "title": "Built the Sidebar Menu",
+      "date": "2026-04-05",
+      "details": "Created the navigation menu on the left side with links to every page. You can shrink it down to just icons to save space.",
+      "devCommentary": "Next morning, I woke up with renewed determination. 'Sidebar day,' I announced to my empty apartment (Gerald the parrot was gone, thankfully). I built the menu with links to every section — Dashboard, Food Log, Weight, Exercise, Goals, Reports, Settings. Smooth animations, a satisfying shrink-down feature. The little frog emoji next to 'Gobbleflop' at the top was a last-minute stroke of genius. I was feeling unstoppable. Then my landlord called. Apparently the building was being 'temporarily evacuated' because someone on the third floor had been illegally breeding ferrets and one had chewed through a gas line. I grabbed my laptop and worked from a Panera Bread for four hours. The sidebar was worth it. -dev (eleven ferrets. ELEVEN.)"
+    },
+    {
+      "log": 5,
+      "type": "addition",
+      "title": "Set Up All the Pages",
+      "date": "2026-04-05",
+      "details": "Created placeholder pages for every section. Clicking any sidebar link takes you to the right page.",
+      "devCommentary": "Back from Panera (the ferret situation was resolved — they found all eleven), I set up all seven pages. Each one just a placeholder for now, but clicking around works perfectly. Click Dashboard, you see the Dashboard. Click Weight, you see the Weight page. Simple but essential. Then my ex texted asking if I still had her waffle iron. I do not have her waffle iron. This led to a 90-minute text argument that devolved into a debate about whether waffles or pancakes are superior. I'm team waffle, for the record. But the pages? Seven for seven. They all work. -dev (waffles > pancakes and I will die on this hill)"
+    },
+    {
+      "log": 6,
+      "type": "addition",
+      "title": "Built the Basic Building Blocks",
+      "date": "2026-04-05",
+      "details": "Created the reusable pieces that show up everywhere in the app: buttons in different colors, rounded info cards, text fields, and popup windows.",
+      "devCommentary": "I decided to knock out all the basic building blocks in one focused session. Four different button styles. Rounded cards for displaying info. Text fields with a nice glow when you click them. Popup windows that close when you press Escape. I was in the zone. Pure flow state. My fingers were flying. Then my smoke detector went off. Not because of smoke — because a spider had crawled inside the sensor. The fire department came. Two trucks. I stood on the sidewalk in my socks, laptop under my arm, watching a firefighter extract a single wolf spider from my ceiling. 'Does this happen often?' he asked. 'You have no idea,' I said. -dev (the spider lived. they released him in the park. good for him I guess)"
+    },
+    {
+      "log": 7,
+      "type": "addition",
+      "title": "Built the Date Picker",
+      "date": "2026-04-05",
+      "details": "Created a date navigation bar with arrows to go forward and back between days, plus a 'Today' button to jump back to now.",
+      "devCommentary": "Every page in the app needs to know what day you're looking at. So I built a simple date bar: arrows to go forward and back, and a 'Today' button to snap back to now. Clean and simple. Then I got a jury duty summons. For tomorrow. The courthouse was 45 minutes away. I spent the rest of the evening ironing a shirt I hadn't worn since 2024 and trying to remember where I'd parked my car. Found it three blocks away with a parking ticket. -dev (I'm starting to keep a list of obstacles. the list is getting long.)"
+    },
+    {
+      "log": 8,
+      "type": "addition",
+      "title": "Set Up the Database",
+      "date": "2026-04-05",
+      "details": "Created the storage system that keeps all your data saved on your computer. Separate areas for your profile, saved foods, daily diary, weight history, exercise logs, goals, and daily summaries.",
+      "devCommentary": "Jury duty was a bust — sat in a room for six hours and they never even called my name. But today was database day. I set up seven different storage areas for everything the app needs to remember — your profile, your food library, your daily diary, weight history, exercise logs, goals, and running totals. All saved right on your computer, no internet needed. I was in the zone. Then a pipe burst in the apartment above mine. Slow, insidious drip I didn't notice until my ceiling started sagging directly over my desk. Three hours of furniture moving and waiting for the plumber. My work survived without a scratch. Can't say the same for my drywall. -dev (the plumber said 'at least it wasn't the sewage line' as if that was supposed to comfort me)"
+    },
+    {
+      "log": 9,
+      "type": "addition",
+      "title": "Connected Everything Together",
+      "date": "2026-04-05",
+      "details": "Wired up the connection between what you see on screen and where the data is stored. Over 30 different actions: saving food, looking up meals, logging weight, tracking exercise, managing goals.",
+      "devCommentary": "With the ceiling patched (duct tape and prayers), I dove into connecting everything. Every possible action a user could take — saving a food entry, looking up today's meals, logging weight, tracking a workout, setting goals. Over 30 different actions, all wired up and working. The app started up clean. Then my internet went out. Just mine. My provider said there was 'an anomaly' they 'couldn't explain.' Technician scheduled for next week. NEXT WEEK. I'm on my phone's hotspot now. The app doesn't need internet though — it's all stored locally. Small mercies. -dev (the 'anomaly' is probably Gerald chewing cables somewhere)"
+    },
+    {
+      "log": 10,
+      "type": "addition",
+      "title": "Built the Settings Page",
+      "date": "2026-04-05",
+      "details": "Created the Settings page where you enter your info (name, birthday, gender, height, activity level), choose your theme, pick pounds or kilograms, and export your data.",
+      "devCommentary": "Settings page came together like a dream. All your personal info, nicely organized. Theme toggle right there. Pick pounds or kilograms — your choice, the app handles the math. Hit save and a little notification pops up: 'Profile saved!' I nearly cried. Then my car got towed. The street I'd parked on had been designated a 'temporary no-parking zone' for a movie shoot I knew nothing about. Impound lot closes at 5 PM. It was 5:03 PM. Car tomorrow, $275. -dev (they were filming a car insurance commercial. the irony.)"
+    },
+    {
+      "log": 11,
+      "type": "addition",
+      "title": "Built the Food Diary",
+      "date": "2026-04-05",
+      "details": "Created the main food tracking page — four meals (Breakfast, Lunch, Dinner, Snacks) that expand and collapse. Search millions of foods or type your own. Shows daily calorie totals.",
+      "devCommentary": "I got my car back. $275 and a receipt with a smiley face on it which felt like a personal attack. But I channeled that rage into the food diary — the main feature of the whole app. Four meal sections that expand and collapse. A search window that can find any food from a massive database, or you can just type your own. It even guesses what meal you're eating based on the time of day. Totals at the bottom track everything you've eaten. Then my HOA scheduled a 'routine plumbing inspection' for tomorrow, 7 AM to 5 PM. I have to be present. The entire day. With strangers in my bathroom. -dev (I am going to hide my laptop from the plumbing inspectors)"
+    },
+    {
+      "log": 12,
+      "type": "addition",
+      "title": "Added Food Search from Government Database",
+      "date": "2026-04-05",
+      "details": "Connected to the USDA's official food nutrition database — search any food and get accurate calorie and nutrient info automatically. Foods you've used before show up instantly.",
+      "devCommentary": "The plumbing inspection lasted NINE HOURS. They found nothing wrong. Zero issues. 'Everything looks great!' they said as I sat on my couch in my pajamas. The moment they left, I connected the app to the USDA's official food database — the same one the government uses. Search for any food and get exact nutrition facts. Once you use a food, it remembers it so next time it pops up instantly. -dev (they said they might come back next month. considering moving.)"
+    },
+    {
+      "log": 13,
+      "type": "addition",
+      "title": "Built Weight Tracking with Charts",
+      "date": "2026-04-05",
+      "details": "Created the weight tracking page. Log your weight daily and see it on a line chart over time. Zoom in to a week or out to your whole history. Your goal weight shows as a golden target line.",
+      "devCommentary": "My neighbor started a full kitchen remodel. Jackhammering from 8 AM to 6 PM. My desk was physically vibrating. I built the entire weight tracking page wearing noise-canceling headphones cranked to maximum, drinking my fourth coffee, with dust particles literally floating down from my ceiling. Log your weight, see it on a beautiful chart. Zoom in to one week or out to everything. Set a goal weight and it shows as a golden line across the chart. You'd never know it was built in a war zone. -dev (renovation estimate: 'four to six weeks.' I need to move.)"
+    },
+    {
+      "log": 14,
+      "type": "addition",
+      "title": "Built Exercise Tracking",
+      "date": "2026-04-05",
+      "details": "Created the exercise page. Pick from 9 exercise types, enter the duration, and it automatically estimates calories burned based on your body weight. Weekly chart shows your activity.",
+      "devCommentary": "Between jackhammer sessions I built exercise tracking. Nine types — running, walking, cycling, swimming, weights, yoga, HIIT, sports, and other. Pick one, say how long you did it, and it figures out roughly how many calories you burned based on your actual weight. Weekly chart showing your activity. I was testing it when someone set off a smoke bomb in the stairwell as a prank. We stood outside for an hour. The same firefighter from the spider incident recognized me. 'Still coding?' he asked. 'Always,' I said. -dev (they never caught the smoke bomber. I suspect Gerald.)"
+    },
+    {
+      "log": 15,
+      "type": "addition",
+      "title": "Built Goals and Calorie Calculator",
+      "date": "2026-04-05",
+      "details": "Created the goals page with a calorie calculator that figures out how much your body burns daily and suggests targets for losing or gaining weight. Set targets for calories, nutrients, goal weight, and weekly exercise.",
+      "devCommentary": "My neighbor's renovation entered 'tile cutting' phase, which is somehow louder than the jackhammering. I built the entire goals system through it. The calorie calculator uses your age, height, weight, and how active you are to figure out how many calories your body burns each day. Then it gives you five options — eat this much to lose weight fast, this much to lose slow, this much to stay the same, this much to gain slow, this much to gain fast. One tap to apply any of them. Then the internet came back only to die again because a squirrel got into the junction box. A SQUIRREL. -dev (first Gerald, now squirrels. the animals have declared war.)"
+    },
+    {
+      "log": 16,
+      "type": "addition",
+      "title": "Built the Dashboard Home Screen",
+      "date": "2026-04-05",
+      "details": "Created the main home screen showing everything at a glance: a circular calorie tracker that fills up as you eat, nutrient progress bars, a mini weight chart, meal summary cards, and exercise info.",
+      "devCommentary": "Built the home screen — the first thing you see when you open the app. A big circular tracker that fills up as you eat, showing how close you are to your calorie goal. Turns red if you go over. Progress bars for protein, carbs, and fat. A little weight chart showing the last 30 days. Four cards showing each meal's calorie total. It's gorgeous. Then a certified letter arrived: my street is getting 'emergency sewer maintenance' for two weeks. My toilet made a concerning noise exactly as I finished reading the letter. -dev (I have purchased a bucket. just in case.)"
+    },
+    {
+      "log": 17,
+      "type": "addition",
+      "title": "Built the Reports Page",
+      "date": "2026-04-05",
+      "details": "Created a reports page showing your stats over time. Pick this week, last week, this month, or last month and see charts of daily calories, averages, how often you hit your goals, a pie chart of nutrients, and weight progress.",
+      "devCommentary": "Built the reports page during the first sewer 'disruption.' My toilet was making sounds I didn't know toilets could make but I had headphones and a VISION. Pick a time period and see everything: daily calorie chart with your goal line, averages, how many days you hit your target vs went over, a colorful pie chart showing your nutrient balance, weight progress. The sewer resolved at 3 PM and by then the page was done. I celebrated by ordering dinner since my appetite was... complicated by the day's events. -dev (the bucket was not needed. today was a good day. relatively.)"
+    },
+    {
+      "log": 18,
+      "type": "addition",
+      "title": "Added Data Export and App Info",
+      "date": "2026-04-05",
+      "details": "Added a button in Settings to download all your data as a file. Also added an About section.",
+      "devCommentary": "Quick but important — one button to download all your data. Everything you've ever logged, in one neat file you can save anywhere. The renovation upstairs paused because my neighbor ordered the wrong countertops. Silence. Blessed silence. I used it to write this entry in peace for the first time in days. -dev (the silence won't last. it never does.)"
+    },
+    {
+      "log": 19,
+      "type": "fix",
+      "title": "Found and Fixed 5 Bugs",
+      "date": "2026-04-05",
+      "details": "Went through every part of the app and found five things that weren't working right. The calorie circle's numbers were misaligned, food search was pulling wrong data for sugar, three save operations could crash on empty data, and data export wasn't grabbing your food diary.",
+      "devCommentary": "Quality check day. I went through every single part of the app like a detective. Found five bugs hiding in there. The calorie circle's numbers were floating in the wrong spot. The food search was accidentally pulling the wrong nutrition info for sugar. Three different save operations would crash if you tried to save with nothing changed. And the export button was basically downloading an empty file instead of your actual food diary. All fixed. Ran three full checks and came up clean each time. Then the elevator broke. I live on the seventh floor. 'Three to five business days.' I climbed the stairs with my groceries. The elevator may be broken but Gobbleflop is not. -dev (leg day every day now I guess)"
+    }
+  ]
+}
