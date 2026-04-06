@@ -1,0 +1,235 @@
+╔══════════════════════════════════════════════════════════════╗
+║                    GOBBLEFLOP CHANGELOG                      ║
+║           The Chronicles of Derek Plimpton                   ║
+╚══════════════════════════════════════════════════════════════╝
+
+A man who just wants to build a calorie tracking app.
+The universe has other plans.
+
+════════════════════════════════════════════════════════════════
+
+LOG #1 — ADDITION
+Date: 2026-04-05
+Title: Project Scaffolding - Electron Forge + Vite + TypeScript
+────────────────────────────────────────────────────────────────
+Technical Details:
+Initialized the Gobbleflop project using Electron Forge with
+Vite bundler and TypeScript. Set up the base project structure
+with src/main (Electron main process), src/renderer (React
+frontend), and src/shared (shared types/constants). Configured
+forge.config.ts with Squirrel maker for Windows .exe builds,
+Vite plugin for hot-reload dev experience, and Fuses plugin
+for security.
+
+Dev Commentary:
+Derek Plimpton had been planning this moment for weeks. Today
+was the day. He'd cleared his schedule, brewed a full pot of
+coffee, and even put his phone in a drawer. "Gobbleflop," he
+whispered to himself, cracking his knuckles. "Today, you are
+born." He opened his terminal, typed the scaffold command, and
+watched the dependencies install with the quiet satisfaction of
+a man who had finally, FINALLY, carved out time to code. The
+project initialized perfectly. Directory structure: immaculate.
+TypeScript config: pristine. He leaned back in his chair and
+smiled. Then his neighbor's parrot escaped and flew through his
+open window, landing directly on his keyboard and somehow
+mass-deleting his .gitignore. It took him 45 minutes to coax
+the bird out with crackers. But the scaffold? The scaffold
+survived. Electron Forge with Vite and TypeScript, ready to go.
+Small victories.
+
+════════════════════════════════════════════════════════════════
+
+LOG #2 — ADDITION
+Date: 2026-04-05
+Title: Tailwind CSS v4 with Purple/Black/White Theme + Dark Mode
+────────────────────────────────────────────────────────────────
+Technical Details:
+Installed and configured Tailwind CSS v4 with @tailwindcss/vite
+plugin. Created a custom theme in index.css using @theme
+directive with purple palette (50-900), yellow accent colors,
+and semantic surface/card/border/text/muted tokens for both
+light and dark modes. Dark mode activates via the 'dark' class
+on the root HTML element.
+
+Dev Commentary:
+After the parrot incident, Derek regrouped. He'd found three
+crackers stuck between his Q and W keys but refused to let it
+slow him down. "Colors," he said firmly. "Purple, white, black.
+Yellow for pizzazz. I can do this." And he did. He configured a
+gorgeous theme system — custom CSS tokens, dark mode support,
+the works. Every shade of purple from the palest lavender to
+the deepest royal. He was genuinely proud. Then the power went
+out. Not in the whole neighborhood — just his apartment.
+Specifically, just the outlet his computer was plugged into.
+The electrician said it was "the strangest targeted outage"
+he'd ever seen. Derek lost nothing thanks to auto-save, but he
+did lose two hours waiting for the repair. When the lights came
+back on, he double-checked: the theme was still there. Purple,
+white, black, yellow. Perfect.
+
+════════════════════════════════════════════════════════════════
+
+LOG #3 — ADDITION
+Date: 2026-04-05
+Title: ThemeContext + ThemeToggle Component
+────────────────────────────────────────────────────────────────
+Technical Details:
+Created ThemeContext with ThemeProvider that manages
+dark/light/system mode preference, persists to localStorage,
+applies 'dark' class to document root, and listens for system
+preference changes. Built ThemeToggle component with
+Sun/Moon/Monitor icons that lets users switch between light,
+dark, and system themes.
+
+Dev Commentary:
+Derek was on a roll now. ThemeContext, ThemeProvider,
+localStorage persistence — he was writing React like a man
+possessed. The toggle component came together beautifully:
+three little buttons, three little icons, one beautiful state
+management system. He tested it. Light mode: clean. Dark mode:
+sleek. System mode: responsive. Chef's kiss. He stood up to
+stretch and celebrate with a victory lap to the kitchen, where
+he discovered that his refrigerator had somehow ordered 47
+pounds of shrimp through a smart-home glitch. The delivery
+driver was already at the door. By the time Derek had sorted
+out the return, explained to three different customer service
+agents that he did NOT want the shrimp, and cleaned up the
+melted ice from the packaging that had leaked onto his doormat,
+it was almost midnight. But the theme system? Flawless.
+
+════════════════════════════════════════════════════════════════
+
+LOG #4 — ADDITION
+Date: 2026-04-05
+Title: Sidebar Navigation with Collapsible Layout
+────────────────────────────────────────────────────────────────
+Technical Details:
+Built the Sidebar component with navigation links for all 7
+pages (Dashboard, Food Log, Weight, Exercise, Goals, Reports,
+Settings). Uses react-router-dom NavLink with active state
+highlighting in purple. Sidebar is collapsible via a chevron
+button, shows icons-only when collapsed. Settings link and
+ThemeToggle live at the bottom. App name 'Gobbleflop' with frog
+emoji at the top.
+
+Dev Commentary:
+The next morning, Derek woke up with renewed determination.
+"Sidebar day," he announced to his empty apartment (the parrot
+was gone, thankfully). He mapped out every navigation item —
+Dashboard, Food Log, Weight, Exercise, Goals, Reports,
+Settings — and coded them with smooth hover transitions, active
+state highlighting, and a satisfying collapse animation. The
+frog emoji next to "Gobbleflop" was a last-minute stroke of
+genius. He was feeling unstoppable. Then his landlord called.
+Apparently the building was being "temporarily evacuated"
+because someone on the third floor had been illegally breeding
+ferrets and one had chewed through a gas line. Derek grabbed
+his laptop and worked from a Panera Bread for four hours. The
+sidebar was worth it. Seven crisp navigation links, a purple
+highlight on the active page, and a collapse button that tucks
+everything into a slim icon rail. He'd code in a war zone if
+he had to.
+
+════════════════════════════════════════════════════════════════
+
+LOG #5 — ADDITION
+Date: 2026-04-05
+Title: React Router Setup with 7 Stub Pages
+────────────────────────────────────────────────────────────────
+Technical Details:
+Set up HashRouter with Routes for all 7 pages: Dashboard (/),
+Food Log (/food-log), Weight (/weight), Exercise (/exercise),
+Goals (/goals), Reports (/reports), and Settings (/settings).
+Each page is a stub with a header (icon + title) and a
+placeholder Card. Settings page already includes a working
+ThemeToggle. App.tsx wraps everything in ThemeProvider,
+DateProvider, and HashRouter with a flex layout (sidebar +
+scrollable main area). Added Sonner toast provider.
+
+Dev Commentary:
+Back from Panera (the ferret situation was resolved — apparently
+they found eleven of them), Derek set up the routing. HashRouter
+because Electron plays nice with hash-based URLs. Seven routes,
+seven pages, each one a clean stub ready to be built out. The
+Settings page even had a working theme toggle already. He wired
+up the App component as the grand orchestrator — ThemeProvider
+wrapping DateProvider wrapping HashRouter wrapping the whole
+layout. It was architecturally beautiful. He clicked through
+every page. Dashboard: placeholder. Food Log: placeholder.
+Weight: placeholder. All loading instantly, all looking clean
+with their purple icons. Then his ex texted him asking if he
+still had her waffle iron. He did not have her waffle iron. This
+led to a 90-minute text argument about waffle iron custody that
+somehow devolved into a debate about whether waffles or pancakes
+are superior. Derek is team waffle, for the record. But the
+routing? Seven for seven. Every page loads. Navigation works.
+The app is real.
+
+════════════════════════════════════════════════════════════════
+
+LOG #6 — ADDITION
+Date: 2026-04-05
+Title: Base UI Primitives - Button, Card, Input, Modal
+────────────────────────────────────────────────────────────────
+Technical Details:
+Created four reusable UI components: Button (4 variants:
+primary/purple, secondary/outlined, accent/yellow,
+ghost/transparent), Card (rounded container with border and
+themed background), Input (with optional label, focus ring in
+purple), and Modal (overlay with backdrop click-to-close,
+Escape key handler, close button). All components use CSS
+custom properties for theme awareness and support className
+extension.
+
+Dev Commentary:
+Derek decided to knock out the UI primitives in one focused
+session. Button with four variants — primary purple for main
+actions, accent yellow for the important stuff, secondary for
+supporting roles, ghost for the subtle plays. Card component,
+clean and simple. Input with a purple focus ring that just
+*feels* right. Modal with backdrop blur, escape-to-close, the
+whole nine yards. He was in the zone. Pure flow state. His
+fingers were flying. Then his smoke detector went off. Not
+because of smoke — because a spider had crawled inside the
+sensor. The fire department came. Two trucks. Derek stood on
+the sidewalk in his socks, laptop under his arm, watching a
+firefighter extract a single wolf spider from his
+ceiling-mounted smoke detector. "Does this happen often?" the
+firefighter asked. "You have no idea," Derek replied. Back
+inside, he exported all four components from a clean barrel
+file. Button, Card, Input, Modal. The building blocks of
+Gobbleflop, assembled against all odds.
+
+════════════════════════════════════════════════════════════════
+
+LOG #7 — ADDITION
+Date: 2026-04-05
+Title: DateContext for Global Date Navigation
+────────────────────────────────────────────────────────────────
+Technical Details:
+Created DateContext with DateProvider that manages the globally
+selected date across the app. Provides selectedDate (Date
+object), dateString (YYYY-MM-DD for DB queries), navigation
+functions (goToNextDay, goToPrevDay, goToToday, setDate), and
+isCurrentDay boolean. Uses date-fns for date manipulation.
+
+Dev Commentary:
+With the UI primitives done, Derek moved on to the DateContext.
+Every page in Gobbleflop needs to know what day the user is
+looking at — food log, weight, exercise, all of it keyed to a
+date. He built it clean: a context provider with
+prev/next/today navigation, a formatted date string for
+database queries, and a handy isCurrentDay flag. Date-fns
+handling all the heavy lifting. Simple, elegant, done. He saved
+the file and leaned back, feeling genuinely good about his
+progress. Then he got a jury duty summons. For tomorrow. The
+courthouse was 45 minutes away. He spent the rest of the
+evening ironing a shirt he hadn't worn since 2024 and trying to
+remember where he'd parked his car (it had been so long since
+he'd driven it that he'd genuinely forgotten which street it
+was on). Found it three blocks away with a parking ticket on
+the windshield. But the DateContext? Rock solid. Every page in
+the app can now navigate dates in perfect harmony.
+
+════════════════════════════════════════════════════════════════
