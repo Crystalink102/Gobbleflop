@@ -345,3 +345,26 @@ elevator may be broken but Gobbleflop is not.
 -dev (leg day every day now I guess)
 
 ════════════════════════════════════════════════════════════════
+
+LOG #20 — Turned it into a Real Windows Program
+────────────────────────────────────────────────────────────────
+What Changed: Built the actual Gobbleflop.exe installer that you
+double-click to install like any other program.
+
+The moment of truth. I hit the button to build the actual
+program and... it failed. Some file was in the wrong place for
+the final packaging step. Fixed it in 30 seconds. Hit build
+again. This time, it crunched through everything and spit out a
+beautiful installer file. Gobbleflop-1.0.0 Setup.exe. I stared
+at it for a solid minute. This is a real program. You
+double-click it and it installs on your computer like any other
+app you'd download. I would have celebrated properly but my
+internet was still down — turns out my internet provider just
+forgot to renew something on their end. Not the squirrel this
+time. Just pure incompetence. Had to use a workaround to finish
+the build. But the program exists. It's real. 131 megabytes of
+pure, stubborn persistence against a universe that clearly does
+not want this app to exist.
+-dev (I'm going to frame the first screenshot of the installed app)
+
+════════════════════════════════════════════════════════════════

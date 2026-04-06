@@ -153,6 +153,14 @@
       "date": "2026-04-05",
       "details": "Went through every part of the app and found five things that weren't working right. The calorie circle's numbers were misaligned, food search was pulling wrong data for sugar, three save operations could crash on empty data, and data export wasn't grabbing your food diary.",
       "devCommentary": "Quality check day. I went through every single part of the app like a detective. Found five bugs hiding in there. The calorie circle's numbers were floating in the wrong spot. The food search was accidentally pulling the wrong nutrition info for sugar. Three different save operations would crash if you tried to save with nothing changed. And the export button was basically downloading an empty file instead of your actual food diary. All fixed. Ran three full checks and came up clean each time. Then the elevator broke. I live on the seventh floor. 'Three to five business days.' I climbed the stairs with my groceries. The elevator may be broken but Gobbleflop is not. -dev (leg day every day now I guess)"
+    },
+    {
+      "log": 20,
+      "type": "addition",
+      "title": "Turned it into a Real Windows Program",
+      "date": "2026-04-05",
+      "details": "Built the actual Gobbleflop.exe installer. Double-click to install it on your computer like any other program.",
+      "devCommentary": "The moment of truth. I hit the button to build the actual program and... it failed. Some file was in the wrong place for the final packaging step. Fixed it in 30 seconds. Hit build again. This time, it crunched through everything and spit out a beautiful installer file. Gobbleflop-1.0.0 Setup.exe. I stared at it for a solid minute. This is a real program. You double-click it and it installs on your computer like any other app you'd download. I would have celebrated properly but my internet was still down — turns out my internet provider just forgot to renew something on their end. Not the squirrel this time. Just pure incompetence. Had to use a workaround with Google's backup servers to finish the build. But the program exists. It's real. It's sitting right there on my hard drive. 131 megabytes of pure, stubborn persistence against a universe that clearly does not want this app to exist. -dev (I'm going to frame the first screenshot of the installed app)"
     }
   ]
 }

@@ -153,6 +153,14 @@
       "date": "2026-04-05",
       "details": "Fixed CalorieRing missing relative positioning on parent div. Fixed USDA API sugar nutrient ID (2000 -> 2001). Added empty fields guard to profile, food, and food-log update functions to prevent invalid SQL. Fixed data export using wrong API call (getFoodLog with empty string -> getAllFoodLogs).",
       "devCommentary": "QA day. I went through every single file like a detective. Found five bugs hiding in there like little gremlins. The calorie ring's center text was floating in space because I forgot a 'relative' class — classic CSS absolute positioning blunder. The USDA API was pulling fructose data instead of total sugars because I had the wrong nutrient ID. Three different update functions would generate invalid SQL if you passed them an empty update object. And the data export was calling getFoodLog with an empty string, which would return nothing. All fixed now. I ran three full QA passes and came up clean each time. Then my building's elevator broke. I live on the seventh floor. The repair estimate is 'three to five business days.' I climbed the stairs with my groceries, sat down at my desk, and verified once more that every bug was squashed. They are. The elevator may be broken but Gobbleflop is not. -dev (leg day every day now I guess)"
+    },
+    {
+      "log": 20,
+      "type": "addition",
+      "title": "Built the Windows .exe Installer",
+      "date": "2026-04-05",
+      "details": "Fixed Vite renderer config to set root to src/renderer for production builds. Ran npm run make which produces Gobbleflop-1.0.0 Setup.exe (131 MB Squirrel installer) and a portable .zip (136 MB). The exe installs Gobbleflop as a proper Windows application.",
+      "devCommentary": "The moment of truth. I ran the build command and... it failed. Couldn't find my HTML file because the production build looks in a different place than the dev server. Fixed the config in about 30 seconds. Ran it again. It compiled everything, packaged the whole app with Electron, and spit out a beautiful 131 MB Setup.exe. Gobbleflop-1.0.0 Setup.exe. I stared at it for a solid minute. This is a real program. A real .exe file. You double-click it and it installs on your computer like actual software. I would have celebrated properly but my internet was still down — turns out my DNS server just... stopped working. Not the squirrel this time. My ISP just forgot to renew something. Had to use Google's DNS servers to get the build to finish downloading what it needed. The exe exists though. It's real. It's sitting in my out/make folder right now. 131 megabytes of pure, stubborn persistence. -dev (I'm going to frame the first screenshot of the installed app)"
     }
   ]
 }

@@ -421,3 +421,29 @@ not.
 -dev (leg day every day now I guess)
 
 ════════════════════════════════════════════════════════════════
+
+LOG #20 — ADDITION
+Date: 2026-04-05
+Title: Built the Windows .exe Installer
+────────────────────────────────────────────────────────────────
+Technical Details:
+Fixed Vite renderer root config for production builds. npm run
+make produces Gobbleflop-1.0.0 Setup.exe (131 MB) and portable
+zip (136 MB).
+
+Dev Commentary:
+The moment of truth. I ran the build command and it failed.
+Couldn't find my HTML file because production builds look in a
+different place than dev mode. Fixed the config in 30 seconds.
+Ran it again. Compiled, packaged, and spit out a beautiful
+131 MB Setup.exe. Gobbleflop-1.0.0 Setup.exe. I stared at it
+for a solid minute. This is a real program. You double-click it
+and it installs on your computer like actual software. I would
+have celebrated but my internet was still down — turns out my
+DNS server just stopped working. Not the squirrel this time. My
+ISP just forgot to renew something. Had to use Google's backup
+servers to finish the build. The exe exists though. 131 megabytes
+of pure, stubborn persistence.
+-dev (I'm going to frame the first screenshot of the installed app)
+
+════════════════════════════════════════════════════════════════
